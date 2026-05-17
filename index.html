@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Eid ❤️</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+body{ height:100vh; overflow:hidden; background: linear-gradient( rgba(0,0,0,.45), rgba(0,0,0,.65)), url("./bg.jpg"); background-size:50%; background-position:center; background-repeat:no-repeat; background-color:#000; }
+
+/* Overlay */
+
+.overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.45);
+  backdrop-filter:blur(4px);
+}
+
+/* Stars */
+
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  animation:blink 2s infinite alternate;
+}
+
+@keyframes blink{
+  from{opacity:.2;}
+  to{opacity:1;}
+}
+
+/* Sheep */
+
+.sheep{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:90px;
+  z-index:10;
+  animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translate(-50%,-50%) translateY(0);
+  }
+
+  50%{
+    transform:translate(-50%,-50%) translateY(-20px);
+  }
+}
+
+.run{
+  animation:run 3s forwards ease-in-out;
+}
+
+@keyframes run{
+  0%{
+    left:50%;
+  }
+
+  50%{
+    left:70%;
+    transform:translateY(-30px) rotate(10deg);
+  }
+
+  100%{
+    left:120%;
+    transform:translateY(0);
+  }
+}
+
+/* Eid */
+
+.eid{
+  position:absolute;
+  top:10%;
+  width:100%;
+  text-align:center;
+  color:white;
+  font-size:60px;
+  font-weight:bold;
+  opacity:0;
+  transform:scale(.5);
+  transition:1s;
+  z-index:5;
+  text-shadow:0 0 20px rgba(255,255,255,.6);
+}
+
+/* Message */
+
+.message{ position:absolute; top:18%; left:50%; transform:translateX(-50%); width:88%; max-height:52vh; overflow-y:auto; color:white; text-align:center; line-height:2.1; font-size:20px; opacity:0; z-index:5; padding:25px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:30px; backdrop-filter:blur(10px); box-shadow: 0 0 30px rgba(255,255,255,.08), 0 0 80px rgba(255,0,100,.08); }
+
+/* Hearts */
+
+.heart{
+  position:absolute;
+  color:red;
+  animation:heartUp 3s linear forwards;
+  z-index:100;
+}
+
+@keyframes heartUp{
+  0%{
+    transform:translateY(0) scale(1);
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(-300px) scale(1.5);
+    opacity:0;
+  }
+}
+
+.show{
+  opacity:1 !important;
+  transform:scale(1) !important;
+}
+
+/* Open My Heart Button */
+
+#openHeart{
+  position:absolute;
+  bottom:80px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:15px 35px;
+  border:none;
+  border-radius:40px;
+  background:#ff3366;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  z-index:20;
+  opacity:0;
+  transition:.4s;
+  box-shadow:0 0 20px rgba(255,51,102,.6);
+}
+
+#openHeart:hover{
+  transform:translateX(-50%) scale(1.08);
+  background:#ff0044;
+}
+
+/* Password */
+
+#pass,#btn,#result{
+  display:none;
+}
+
+#pass{
+  position:absolute;
+  bottom:140px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:12px;
+  border:none;
+  border-radius:15px;
+  outline:none;
+  width:230px;
+  text-align:center;
+  font-size:16px;
+  z-index:30;
+}
+
+#btn{
+  position:absolute;
+  bottom:90px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:12px 25px;
+  border:none;
+  border-radius:15px;
+  background:#ff3366;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+  z-index:30;
+}
+
+#result{
+  position:absolute;
+  bottom:40px;
+  width:100%;
+  text-align:center;
+  color:white;
+  font-size:30px;
+  font-weight:bold;
+  z-index:30;
+}
+
+/* Yasmine Image */
+
+#yas{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  width:260px;
+  border-radius:25px;
+  opacity:0;
+  transition:1s;
+  z-index:50;
+
+  border:3px solid white;
+  box-shadow:0 0 40px rgba(255,255,255,.6);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="sheep" id="sheep">🐑</div>
+
+<div class="eid" id="eid">
+✨ Happy Eid My Love ✨
+</div>
+
+<div class="message" id="msg"></div>
+
+<button id="openHeart" onclick="openHeart()">
+❤️ Open My Heart ❤️
+</button>
+
+<!-- Password -->
+
+<input type="password" id="pass" placeholder="Enter our secret ❤️">
+
+<button id="btn" onclick="checkPass()">
+Open ❤️
+</button>
+
+<div id="result"></div>
+
+<!-- Yasmine Image -->
+
+<img id="yas" src="yasmine.jpg">
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+
+let sheep = document.getElementById("sheep");
+let eid = document.getElementById("eid");
+let msg = document.getElementById("msg");
+let music = document.getElementById("music");
+
+let text = `
+You are the reason I smile without even knowing why.❤️
+Every photo I take, every song I hear, and every little moment somehow reminds me of you.❤️
+
+At first, I tried to hide my feelings,
+but loving you became the easiest and most beautiful thing my heart has ever done.❤️
+
+You are not just my fiancée…❤️
+you are my comfort, my safe place, and my favorite person in this world.❤️
+
+When life gets heavy,
+your voice calms me.❤️
+When my day feels bad,
+one message from you changes everything.❤️
+
+I love the way you laugh,
+the way you care,
+and the way you make ordinary moments feel special.❤️
+
+Sometimes I look at you and wonder
+how I got so lucky to have someone like you in my life.❤️
+
+I don’t know what the future holds for us,
+but I know one thing for sure…❤️
+I want every part of it with you.❤️
+
+I want to celebrate every Eid with you,
+every happy moment, every success, every little memory.❤️
+
+And no matter how many years pass,❤️
+I promise I will always choose you,❤️
+again and again. ❤️
+`;
+
+/* Stars */
+
+for(let i=0;i<80;i++){
+
+  let star = document.createElement("div");
+
+  star.className = "star";
+
+  star.style.left = Math.random()*100+"%";
+  star.style.top = Math.random()*100+"%";
+
+  star.style.animationDuration =
+  (Math.random()*3+1)+"s";
+
+  document.body.appendChild(star);
+}
+
+/* Hearts */
+
+function makeHearts(count){
+
+  for(let i=0;i<count;i++){
+
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random()*100+"%";
+
+    heart.style.top = "80%";
+
+    heart.style.fontSize =
+    (Math.random()*20+15)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+      heart.remove();
+    },3000);
+  }
+}
+
+/* Type */
+
+function typeText(i=0){
+
+  if(i < text.length){
+
+    msg.innerHTML += text[i] === "\n"
+    ? "<br>"
+    : text[i];
+
+    setTimeout(()=>{
+      typeText(i+1);
+    },30);
+
+  }else{
+
+    setTimeout(()=>{
+
+      document.getElementById("openHeart").style.opacity = "1";
+
+    },1000);
+  }
+}
+
+/* Start */
+
+window.onload = ()=>{
+
+  document.body.addEventListener("click",()=>{
+
+    music.play();
+
+  },{once:true});
+
+  setTimeout(startScene,1000);
+};
+
+function startScene(){
+
+  sheep.classList.add("run");
+
+  makeHearts(30);
+
+  setTimeout(()=>{
+
+    eid.classList.add("show");
+
+    msg.style.opacity = "1";
+
+    typeText();
+
+  },1200);
+}
+
+/* Open Heart */
+
+function openHeart(){
+
+  makeHearts(40);
+
+  document.getElementById("pass").style.display="block";
+
+  document.getElementById("btn").style.display="block";
+
+  document.getElementById("result").style.display="block";
+
+  document.getElementById("openHeart").style.display="none";
+}
+
+/* Password */
+
+function checkPass(){
+
+  let pass =
+  document.getElementById("pass").value;
+
+  let result =
+  document.getElementById("result");
+
+  if(pass === "1122025"){
+
+    result.innerHTML = "انا بحبك يا اجمل واحده في حياتي  ❤️";
+
+    document.getElementById("yas").style.opacity="1";
+
+    document.getElementById("yas").style.transform=
+    "translate(-50%,-50%) scale(1)";
+
+    makeHearts(60);
+
+  }else{
+
+    result.innerHTML = "❌ Wrong Password";
+  }
+}
+
+</script>
+
+</body>
+</html>
